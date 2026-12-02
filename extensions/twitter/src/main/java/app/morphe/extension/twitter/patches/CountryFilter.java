@@ -51,6 +51,7 @@ public final class CountryFilter {
     private static final java.util.concurrent.LinkedBlockingDeque<String> queue = new java.util.concurrent.LinkedBlockingDeque<>();
     private static volatile boolean workerStarted = false;
     private static boolean strict = false;
+    private static boolean strictEverywhere = false;
     private static volatile long pausedUntil = 0;
     private static long lastRequest = 0;
     private static SharedPreferences prefs;
@@ -172,7 +173,7 @@ public final class CountryFilter {
         try {
             Object idObj = getField(entry, "a");
             String id = idObj instanceof String ? (String) idObj : "";
-            boolean moduleItem = entry.getClass().getName().endsWith("JsonTimelineModuleItem");
+            if (strictEverywhere) return true; boolean moduleItem = entry.getClass().getName().endsWith("JsonTimelineModuleItem");
             boolean scoped = moduleItem ? id.startsWith("home-") : id.startsWith("tweet-");
             if (scopeLogs < 15) { scopeLogs++; Log.d(TAG, "scope " + (moduleItem ? "item " : "entry ") + id + " strict=" + scoped); }
             return scoped;
@@ -628,6 +629,7 @@ public final class CountryFilter {
             ct0 = cfg.optString("ct0", null);
             queryId = cfg.optString("query_id", queryId);
             strict = cfg.optBoolean("strict", false);
+            strictEverywhere = cfg.optBoolean("strict_everywhere", false);
             if (bearer == null || bearer.isEmpty() || ct0 == null || ct0.isEmpty()) authToken = null;
             enabled = !blocked.isEmpty();
             Log.i(TAG, "loaded: " + blocked.size() + " blocked, " + cache.size() + " cached, lookups "
