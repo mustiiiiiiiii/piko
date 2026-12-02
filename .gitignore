@@ -135,3 +135,5 @@ bin/
 /local.properties
 
 .direnv
+
+country_filter.json
