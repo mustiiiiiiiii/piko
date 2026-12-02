@@ -24,7 +24,7 @@ public class ResponseLogger {
         }
     }
 
-    public static InputStream saveInputStream(InputStream inputStream)  throws Exception {
+    public static InputStream saveInputStream(InputStream inputStream)  throws Exception { inputStream = app.morphe.extension.twitter.patches.CountryFilter.prefetch(inputStream);
         if(!LOG_RES) return inputStream;
 
         StringBuilder sb = new StringBuilder();
